@@ -211,10 +211,12 @@ Normal text and normal text block allow interpolation.
 \paragraph{Escape sequences} Some special characters may not appear in the
 text, unless when escaped by prefixing it with \code{$\backslash$} (backslash).
 
+\todo{menzionare supporto a piani unicode}
+
 \begin{minted}{antlr}
 	escape_sequence: character_escape | unicode_escape ;
 	character_escape: '\' [btnfrs"'\\${}] ;
-	unicode_escape: '\' 'u' HexDigit HexDigit HexDigit HexDigit ;
+	unicode_escape: '\u{' [0-9a-zA-Z]+ '}' ;
 \end{minted}
 
 \paragraph{Interpolation} Normal text and normal text blocks support
